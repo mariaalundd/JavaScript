@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Puppelistaus</title>
+</head>
+<body>
+
+    <h1>Puppies in Reverse Alphabetical Order</h1>
+    <ul id="dogList"></ul>
+
+    <script>
+        let dogs = [];
+
+        for (let i = 0; i < 6; i++) {
+            let name = prompt("What is the name of puppy number " + (i + 1) + "?");
+            dogs.push(name);
+        }
+
+        dogs.sort((a, b) => b.localeCompare(a));
+
+        let list = document.getElementById("dogList");
+
+        for (let i = 0; i < dogs.length; i++) {
+            let item = document.createElement("li");
+            item.textContent = dogs[i];
+            list.appendChild(item);
+        }
+    </script>
+
+</body>
+</html>

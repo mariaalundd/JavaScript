@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Osallistujat aakkosjärjestyksessä</title>
+</head>
+<body>
+
+    <h1>Osallistujat aakkosjärjestyksessä</h1>
+    <ol id="participantList"></ol>
+
+    <script>
+        let count = Number(prompt("Montako osallistujaa on?"));
+        let participants = [];
+
+        for (let i = 0; i < count; i++) {
+            let name = prompt("Anna osallistuja numero " + (i + 1) + " nimi:");
+            participants.push(name);
+        }
+
+        participants.sort((a, b) => a.localeCompare(b));
+
+        let list = document.getElementById("participantList");
+
+        for (let i = 0; i < participants.length; i++) {
+            let item = document.createElement("li");
+            item.textContent = participants[i];
+            list.appendChild(item);
+        }
+    </script>
+
+</body>
+</html>
